@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<!-- 
+  ================================================================
+  LANDING PAGE PROFESIONAL
+  Empresa de Soporte Técnico y Desarrollo Web
+  ================================================================
+
+  DESCRIPCIÓN:
+  Landing Page completamente responsiva desarrollada con HTML5
+  semántico y CSS3 puro (sin frameworks externos).
+
+  ESTRUCTURA:
+  ─────────────
+  1. Sección Hero        → Primera impresión, CTA principal
+  2. Sobre Nosotros      → Información de la empresa
+  3. Servicios           → Tarjetas de servicios ofrecidos
+  4. Portafolio          → Galería de proyectos
+  5. Contacto + Footer   → Formulario y datos de contacto
+
+  TECNOLOGÍAS:
+  ─────────────
+  - HTML5 Semántico (header, nav, main, section, footer)
+  - CSS3 (Variables, Grid, Flexbox, Animaciones)
+  - Google Fonts (Poppins + Montserrat)
+  - Imágenes de Unsplash (vía URL directa)
+  - SVG inline para iconos (sin dependencias externas)
+
+  PALETA DE COLORES:
+  ──────────────────
+  Amarillo: #F4DC63 | Azul: #0E4FB5 | Rojo: #FF3131
+  Gris: #B8B8B8 | Blanco: #FFFFFF | Negro: #000000
+
+  AUTOR: Proyecto Educativo - Landing Page Template
+  ================================================================
+-->
+<html lang="es">
+
+<head>
+    <!-- ═══════════════════════════════════════════════════════
+         META TAGS
+         ═══════════════════════════════════════════════════════
+         
+         charset="UTF-8" → Define la codificación de caracteres.
+         Soporta caracteres especiales como ñ, á, é, etc.
+         
+         viewport → Configura el viewport para dispositivos móviles.
+         width=device-width: el ancho se adapta al dispositivo.
+         initial-scale=1.0: zoom inicial al 100%.
+         
+         description → Descripción para motores de búsqueda (SEO).
+         Aparece en los resultados de Google debajo del título.
+    ═══════════════════════════════════════════════════════ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Soluciones tecnológicas profesionales: desarrollo web, diseño responsivo, reparación de computadoras y consultoría tecnológica. Tu socio digital de confianza.">
+    <meta name="keywords"
+        content="desarrollo web, soporte técnico, reparación computadoras, diseño web, consultoría tecnológica">
+    <meta name="author" content="TechPro Solutions">
+
+    <!-- ═══════════════════════════════════════════════════════
+         TÍTULO DE LA PÁGINA (SEO)
+         ═══════════════════════════════════════════════════════
+         El título aparece en la pestaña del navegador y en los
+         resultados de búsqueda de Google. Debe ser descriptivo
+         y contener las palabras clave principales.
+    ═══════════════════════════════════════════════════════ -->
+    <title>Developmen Studio | Desarrollo Web & Soporte Técnico Profesional</title>
+
+    <!-- ═══════════════════════════════════════════════════════
+         GOOGLE FONTS
+         ═══════════════════════════════════════════════════════
+         Cargamos las fuentes Poppins y Montserrat desde Google
+         Fonts. Usamos 'preconnect' para optimizar la velocidad
+         de carga estableciendo la conexión con Google Fonts
+         antes de que se necesite.
+         
+         - Poppins: fuente principal para textos y párrafos.
+         - Montserrat: fuente para títulos y encabezados.
+    ═══════════════════════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ═══════════════════════════════════════════════════════
+         HOJA DE ESTILOS
+         ═══════════════════════════════════════════════════════
+         Enlace a nuestra hoja de estilos CSS externa.
+         Toda la presentación visual está en css/style.css.
+    ═══════════════════════════════════════════════════════ -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         HEADER - BARRA DE NAVEGACIÓN FIJA
+         ═══════════════════════════════════════════════════════════════
+         
+         ESTRUCTURA:
+         El header contiene la barra de navegación principal.
+         Usa position: fixed en CSS para permanecer visible
+         al hacer scroll (sticky navigation).
+         
+         COMPONENTES:
+         1. Logo de la empresa (texto estilizado).
+         2. Input checkbox oculto (para el menú móvil CSS puro).
+         3. Label como botón hamburguesa (visible solo en móviles).
+         4. Lista de enlaces de navegación.
+         
+         MENÚ HAMBURGUESA (CSS PURO):
+         ────────────────────────────
+         El menú móvil funciona sin JavaScript gracias al
+         "Checkbox Hack":
+         - El <input type="checkbox"> está oculto visualmente.
+         - El <label for="menu-toggle"> actúa como botón.
+         - En CSS: .menu-toggle:checked ~ .nav-links cambia
+           la visibilidad del menú.
+         
+         ACCESIBILIDAD:
+         - role="navigation" indica a lectores de pantalla
+           que este es un bloque de navegación.
+         - aria-label describe el propósito del menú.
+    ═══════════════════════════════════════════════════════════════ -->
+    <header class="header" id="header">
+        <nav class="nav" role="navigation" aria-label="Navegación principal">
+            <!-- 
+                LOGO:
+                Texto estilizado que actúa como logo.
+                El <span> tiene un color diferente (amarillo)
+                definido en CSS para crear contraste visual.
+            -->
+            <a href="#hero" class="logo" aria-label="Ir al inicio">
+                Development<span>Studio</span><span class="logo-punto">.</span>
+            </a>
+
+            <!-- 
+                CHECKBOX OCULTO:
+                Este input está oculto con CSS (display: none).
+                Su estado :checked controla la visibilidad del
+                menú en dispositivos móviles.
+            -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+
+            <!-- 
+                BOTÓN HAMBURGUESA:
+                Este label está vinculado al checkbox mediante
+                el atributo for="menu-toggle". Al hacer clic,
+                marca/desmarca el checkbox.
+                Los 3 <span> representan las 3 líneas del ícono.
+            -->
+            <label for="menu-toggle" class="menu-btn" aria-label="Abrir menú de navegación">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <!-- 
+                ENLACES DE NAVEGACIÓN:
+                Cada enlace usa href="#id" para navegar a la
+                sección correspondiente. Gracias a 
+                scroll-behavior: smooth en CSS, el desplazamiento
+                es suave y animado.
+            -->
+            <ul class="nav-links">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#portafolio">Portafolio</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTENIDO PRINCIPAL
+         ═══════════════════════════════════════════════════════════════
+         
+         La etiqueta <main> envuelve el contenido principal de la
+         página. Es importante para la accesibilidad, ya que indica
+         a los lectores de pantalla dónde comienza el contenido
+         principal, permitiendo a los usuarios saltar directamente
+         a él.
+    ═══════════════════════════════════════════════════════════════ -->
+    <main>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECCIÓN 1: HERO
+             ═══════════════════════════════════════════════════════
+             
+             PROPÓSITO:
+             La sección Hero es la primera impresión del visitante.
+             Debe comunicar claramente qué hace la empresa y
+             motivar al usuario a explorar más (scroll o CTA).
+             
+             LAYOUT:
+             Dos columnas con Flexbox:
+             - Izquierda: texto + botón CTA
+             - Derecha: imagen representativa
+             
+             ANIMACIONES:
+             - El texto se desliza desde la izquierda.
+             - La imagen se desliza desde la derecha.
+             - La flecha de scroll tiene efecto de rebote.
+             
+             FONDO:
+             Gradiente oscuro (negro → azul) con efectos
+             decorativos de círculos difuminados.
+        ═══════════════════════════════════════════════════════ -->
+        <section id="hero" class="seccion hero">
+            <div class="hero-contenido">
+
+                <!-- Columna de Texto -->
+                <div class="hero-texto">
+                    <h1>
+                        Soluciones Tecnológicas
+                        <span>a tu Medida</span>
+                    </h1>
+                    <p>
+                        En Development Studio, entendemos que en el mundo digital de hoy, una página web es mucho más
+                        que una carta de presentación: es el motor de tu crecimiento. Nos especializamos en diseñar y
+                        desarrollar sitios web profesionales, intuitivos y optimizados que proyectan la esencia de tu
+                        marca.
+
+                        Pero no nos detenemos en la entrega. Sabemos que la tecnología evoluciona rápido, por eso nos
+                        convertimos en tu aliado estratégico, ofreciendo servicios de mantenimiento constante y soporte
+                        técnico integral. En Development Studio, nos encargamos de los detalles técnicos para que tú
+                        puedas concentrarte en lo más importante: hacer crecer tu negocio.
+                    </p>
+                    <!-- 
+                        BOTÓN CTA (Call To Action):
+                        El botón principal invita al usuario a tomar acción.
+                        href="#servicios" navega a la sección de servicios.
+                    -->
+                    <a href="#servicios" class="btn btn-primario">
+                        Nuestros Servicios
+                        <!-- Ícono de flecha SVG dentro del botón -->
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- 
+                    Columna de Imagen:
+                    Imagen profesional de desarrollo web desde Unsplash.
+                    El atributo alt describe la imagen para accesibilidad.
+                    loading="lazy" optimiza la carga (aunque en el Hero
+                    no es tan necesario, es buena práctica).
+                -->
+                <div class="hero-imagen">
+                    <img src="https://scontent.fmga11-1.fna.fbcdn.net/v/t39.30808-6/748231442_122279201450168252_4169626517659059553_n.png?stp=dst-png&cstp=mx2048x1448&ctp=s720x720&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=ualm-pe4v8sQ7kNvwFtgW28&_nc_oc=Adpd2DGYOFd1qId423RUr1XYKn7o9qVKMaeYjGm9w06cOXGKU3MCs2vw6xVJl6o4kVOU1o0Hg2Gjtnl8w1fEN_Bh&_nc_zt=23&_nc_ht=scontent.fmga11-1.fna&_nc_gid=03vc0fSuOZVAnyaco0KuEA&_nc_ss=7b289&oh=00_AQCFsISgcf7sQa4iRtX6fVaWpsmqnmF0JApDvrwcOzQZSA&oe=6A64B3B5"
+                        alt="Logo de Development Studio" width="1200" height="800">
+                </div>
+            </div>
+
+            <!-- 
+                FLECHA DE SCROLL:
+                Indicador visual que invita al usuario a hacer scroll
+                hacia la siguiente sección. Usa una animación de
+                "rebote" (bounce) definida en CSS.
+            -->
+            <a href="#nosotros" class="scroll-abajo" aria-label="Ir a la sección Sobre Nosotros">
+                <span class="chevron"></span>
+            </a>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECCIÓN 2: SOBRE NOSOTROS
+             ═══════════════════════════════════════════════════════
+             
+             PROPÓSITO:
+             Presenta la historia y valores de la empresa.
+             Genera confianza mostrando experiencia y compromiso.
+             
+             LAYOUT:
+             Dos columnas con Flexbox:
+             - Izquierda: texto descriptivo + lista de características
+             - Derecha: imagen de hardware/computadora
+             
+             DISEÑO:
+             - Fondo blanco limpio con línea gradiente superior.
+             - Marco decorativo detrás de la imagen.
+             - Lista con iconos de check circulares.
+             
+             RESPONSIVE:
+             En pantallas menores a 768px, las columnas se apilan
+             verticalmente (flex-direction: column).
+        ═══════════════════════════════════════════════════════ -->
+        <section id="nosotros" class="seccion nosotros">
+            <div class="nosotros-contenido">
+
+                <!-- Columna de Texto -->
+                <div class="nosotros-texto">
+                    <h2>Sobre Nosotros</h2>
+                    <p>
+                        En Development Studio, nuestro objetivo es simplificar la tecnología para que tu empresa
+                        destaque.
+                    </p>
+                    <p>
+                        Sabemos que gestionar una página web y mantener toda la infraestructura tecnológica al día puede
+                        ser abrumador. Por eso, diseñamos soluciones digitales claras y efectivas, acompañándote mucho
+                        después del lanzamiento. Ya sea que necesites un nuevo sitio web o soporte técnico confiable
+                        para tus sistemas actuales, estamos aquí para asegurar que tu tecnología siempre trabaje a tu
+                        favor.
+                    </p>
+
+                    <!-- 
+                        LISTA DE CARACTERÍSTICAS:
+                        Cada item tiene un ícono de check circular
+                        creado con CSS (pseudo-elemento ::before).
+                    -->
+                    <ul class="nosotros-lista">
+                        <li>Servicio Profesional</li>
+                        <li>Atenciones 24/7</li>
+                        <li>Consultas ilimitadas</li>
+                        <li>Precios accesibles</li>
+                    </ul>
+                </div>
+
+                <!-- 
+                    Columna de Imagen:
+                    Imagen de una computadora desarmada / hardware
+                    desde Unsplash. Muestra el aspecto técnico de
+                    la empresa.
+                -->
+                <div class="nosotros-imagen">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+                        alt="Espacio de trabajo moderno con código de programación en pantalla" loading="lazy"
+                        width="800" height="600">
+                </div>
+            </div>
+
+            <!-- Botón para ir a la siguiente sección -->
+            <a href="#servicios" class="scroll-siguiente" aria-label="Ir a la sección Servicios">
+                ↓
+            </a>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECCIÓN 3: SERVICIOS
+             ═══════════════════════════════════════════════════════
+             
+             PROPÓSITO:
+             Presenta los 6 servicios principales de la empresa
+             en tarjetas interactivas con iconos.
+             
+             LAYOUT:
+             CSS Grid con 3 columnas en desktop:
+             grid-template-columns: repeat(3, 1fr)
+             
+             RESPONSIVE:
+             - Tablets (992px): 2 columnas
+             - Móviles (768px): 1 columna
+             
+             INTERACTIVIDAD:
+             Cada tarjeta tiene un efecto hover que:
+             1. Eleva la tarjeta (translateY(-10px))
+             2. Cambia el color del fondo del ícono
+             3. Agrega sombra con color azul
+             4. Revela una línea gradiente superior
+             
+             ICONOS:
+             Se usan SVG inline para evitar dependencias
+             externas. Cada SVG está optimizado y es ligero.
+        ═══════════════════════════════════════════════════════ -->
+        <section id="servicios" class="seccion servicios">
+
+            <!-- Título de la sección -->
+            <div class="seccion-titulo">
+                <h2>Nuestros Servicios</h2>
+                <p>
+                    Development Studio: Construyendo tu éxito en la web. Tambien
+                    ofrecemos soluciones tecnológicas integrales para tu negocio.
+                </p>
+            </div>
+
+            <!-- 
+                GRID DE TARJETAS:
+                ──────────────────
+                6 tarjetas organizadas en un grid CSS.
+                Cada tarjeta contiene: ícono SVG + título + descripción.
+            -->
+            <div class="servicios-grid">
+
+                <!-- ── Tarjeta 1: Desarrollo Web ── -->
+                <article class="servicio-tarjeta animar-entrada retraso-1">
+                    <div class="servicio-icono">
+                        <!-- SVG: Ícono de código/desarrollo web -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0L19.2 12l-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+                        </svg>
+                    </div>
+                    <h3>Desarrollo Web</h3>
+                    <p>
+                        Development Studio Diseña, desarrolla y despliega páginas web para tiendas, restaurantes y otros
+                        negocios.
+                    </p>
+                </article>
+
+                <!-- ── Tarjeta 2: Diseño Responsivo ── -->
+                <article class="servicio-tarjeta animar-entrada retraso-2">
+                    <div class="servicio-icono">
+                        <!-- SVG: Ícono de dispositivos múltiples -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 6h18V4H2v13H0v3h14v-3H4V6zm20 2h-8v12h8V8zm-2 9h-4v-7h4v7z" />
+                        </svg>
+                    </div>
+                    <h3>Tecnologías</h3>
+                    <p>
+                        Trabajamos con tecnologías modernas y estándares que aseguran la escalabilidad y el
+                        posicionamiento de tu negocio.
+                    </p>
+                </article>
+
+                <!-- ── Tarjeta 3: Reparación de Computadoras ── -->
+                <article class="servicio-tarjeta animar-entrada retraso-3">
+                    <div class="servicio-icono">
+                        <!-- SVG: Ícono de herramienta/llave inglesa -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" />
+                        </svg>
+                    </div>
+                    <h3>Reparación de Computadoras</h3>
+                    <p>
+                        Instalación, configuración y reparación de computadoras de escritorio y laptops, tanto en
+                        hardware como en software.
+                    </p>
+                </article>
+
+                <!-- ── Tarjeta 4: Mantenimiento Preventivo ── -->
+                <article class="servicio-tarjeta animar-entrada retraso-4">
+                    <div class="servicio-icono">
+                        <!-- SVG: Ícono de escudo/protección -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                        </svg>
+                    </div>
+                    <h3>Mantenimiento Preventivo</h3>
+                    <p>
+                        Mantenimiento preventivo de computadoras de escritorio y laptops, tanto en hardware como en
+                        software.
+                    </p>
+                </article>
+
+                <!-- ── Tarjeta 5: Optimización de Sistemas ── -->
+                <article class="servicio-tarjeta animar-entrada retraso-5">
+                    <div class="servicio-icono">
+                        <!-- SVG: Ícono de velocímetro/rendimiento -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19.46 10a1 1 0 00-.07-1.18 7.94 7.94 0 00-1.73-1.73 1 1 0 00-1.18-.07l-1.1.55a6 6 0 00-1.5-.87V5.5a1 1 0 00-.68-1A8.1 8.1 0 0012 4.04a8.1 8.1 0 00-1.2.46 1 1 0 00-.68 1V6.7a6 6 0 00-1.5.87l-1.1-.55a1 1 0 00-1.18.07 7.94 7.94 0 00-1.73 1.73 1 1 0 00-.07 1.18l.55 1.1A6 6 0 004.22 12.6H3.02a1 1 0 00-1 .68A8.1 8.1 0 001.56 14.48a8.1 8.1 0 00.46 1.2 1 1 0 001 .68H4.22a6 6 0 00.87 1.5l-.55 1.1a1 1 0 00.07 1.18 7.94 7.94 0 001.73 1.73 1 1 0 001.18.07l1.1-.55a6 6 0 001.5.87v1.2a1 1 0 00.68 1 8.1 8.1 0 002.4 0 1 1 0 00.68-1v-1.2a6 6 0 001.5-.87l1.1.55a1 1 0 001.18-.07 7.94 7.94 0 001.73-1.73 1 1 0 00.07-1.18l-.55-1.1a6 6 0 00.87-1.5h1.2a1 1 0 001-.68 8.1 8.1 0 000-2.4 1 1 0 00-1-.68h-1.2a6 6 0 00-.87-1.5l.55-1.1zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" />
+                        </svg>
+                    </div>
+                    <h3>Optimización de Sistemas</h3>
+                    <p>
+                        Solucionamos problemas que presente tu equipo de computo.
+                    </p>
+                </article>
+
+                <!-- ── Tarjeta 6: Consultoría Tecnológica ── -->
+                <article class="servicio-tarjeta animar-entrada retraso-6">
+                    <div class="servicio-icono">
+                        <!-- SVG: Ícono de bombilla/idea -->
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M9 21c0 .5.4 1 1 1h4c.6 0 1-.5 1-1v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17c0 .5.4 1 1 1h6c.6 0 1-.5 1-1v-2.3c1.8-1.3 3-3.4 3-5.7 0-3.9-3.1-7-7-7z" />
+                        </svg>
+                    </div>
+                    <h3>Consultoría Tecnológica</h3>
+                    <p>
+                        Brindamos asesoría en tecnologías para tu negocio.
+                    </p>
+                </article>
+
+            </div><!-- Fin servicios-grid -->
+
+            <!-- Botón para ir a la siguiente sección -->
+            <a href="#portafolio" class="scroll-siguiente" aria-label="Ir a la sección Portafolio">
+                ↓
+            </a>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECCIÓN 4: PORTAFOLIO
+             ═══════════════════════════════════════════════════════
+             
+             PROPÓSITO:
+             Muestra una galería de proyectos realizados.
+             Las imágenes provienen de Unsplash y Pexels.
+             
+             LAYOUT:
+             CSS Grid con 3 columnas en desktop.
+             
+             EFECTOS:
+             Cada imagen tiene un efecto hover con:
+             1. Zoom suave (transform: scale(1.1))
+             2. Overlay oscuro con gradiente azul
+             3. Título del proyecto que aparece desde abajo
+             
+             RESPONSIVE:
+             - Tablets: 2 columnas
+             - Móviles: 1 columna
+             
+             NOTA SOBRE LAS IMÁGENES:
+             Las imágenes se cargan directamente desde Unsplash.
+             En un proyecto real, se descargarían y optimizarían
+             localmente para mejor rendimiento.
+        ═══════════════════════════════════════════════════════ -->
+        <section id="portafolio" class="seccion portafolio">
+
+            <!-- Título de la sección (variante oscura para fondo claro) -->
+            <div class="seccion-titulo seccion-titulo--oscuro">
+                <h2>Nuestro Portafolio</h2>
+                <p>
+                    Delopment Studio tenemos mas servicios que ofrecer.
+                    Descubre algunos de nuestros proyectos más destacados.
+                </p>
+            </div>
+
+            <!-- 
+                GRID DE PORTAFOLIO:
+                ────────────────────
+                6 items con imágenes de código, programación y hardware.
+                Cada item usa overflow: hidden para contener el zoom.
+            -->
+            <div class="portafolio-grid">
+
+                <!-- ── Proyecto 1: Código en Pantalla ── -->
+                <div class="portafolio-item">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80"
+                        alt="Monitor mostrando código de programación" loading="lazy" width="600" height="450">
+                    <!-- 
+                        OVERLAY:
+                        Capa semi-transparente con gradiente azul
+                        que aparece sobre la imagen al hacer hover.
+                        Contiene el título y descripción del proyecto.
+                    -->
+                    <div class="portafolio-overlay">
+                        <h3>Desarrollo de Websites</h3>
+                        <p>Diseñamos y Desarrollamos paginas webs para tus negocios.
+                    </div>
+                </div>
+
+                <!-- ── Proyecto 2: Código de Programación ── -->
+                <div class="portafolio-item">
+                    <img src="https://plus.unsplash.com/premium_photo-1675024226990-36dcb7252c62?q=80&w=385&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Líneas de código de programación en editor de texto" loading="lazy" width="600"
+                        height="450">
+                    <div class="portafolio-overlay">
+                        <h3>Servicios de redes</h3>
+                        <p>Trabajamos con redes para tu negocio o para uso personal.</p>
+                    </div>
+                </div>
+
+                <!-- ── Proyecto 3: Circuitos y Hardware ── -->
+                <div class="portafolio-item">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+                        alt="Placa de circuitos electrónicos en primer plano" loading="lazy" width="600" height="450">
+                    <div class="portafolio-overlay">
+                        <h3>Mantenimienton para equipos informaticos</h3>
+                        <p>Realizamos mantenimientos preventivos y correctivos para tus equipos de computo u otros.</p>
+                    </div>
+                </div>
+
+                <!-- ── Proyecto 4: Laptop con Código ── -->
+                <div class="portafolio-item">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80"
+                        alt="Laptop abierta mostrando código HTML y CSS" loading="lazy" width="600" height="450">
+                    <div class="portafolio-overlay">
+                        <h3>Dashboard Analítico</h3>
+                        <p>Diseño UI/UX Responsivo</p>
+                    </div>
+                </div>
+
+                <!-- ── Proyecto 5: Componentes de PC ── -->
+                <div class="portafolio-item">
+                    <img src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=600&q=80"
+                        alt="Componentes internos de computadora desarmada" loading="lazy" width="600" height="450">
+                    <div class="portafolio-overlay">
+                        <h3>Servicio Técnico Pro</h3>
+                        <p>Reparación y Optimización</p>
+                    </div>
+                </div>
+
+                <!-- ── Proyecto 6: PC Gaming / RGB ── -->
+                <div class="portafolio-item">
+                    <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&w=600&q=80"
+                        alt="Computadora de escritorio con iluminación RGB" loading="lazy" width="600" height="450">
+                    <div class="portafolio-overlay">
+                        <h3>Gaming Setup</h3>
+                        <p>Ensamblaje Personalizado</p>
+                    </div>
+                </div>
+
+            </div><!-- Fin portafolio-grid -->
+
+            <!-- Botón para ir a la siguiente sección -->
+            <a href="#contacto" class="scroll-siguiente" aria-label="Ir a la sección Contacto">
+                ↓
+            </a>
+        </section>
+
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECCIÓN 5: CONTACTO
+             ═══════════════════════════════════════════════════════
+             
+             PROPÓSITO:
+             Permite a los visitantes contactar a la empresa.
+             Incluye formulario visual, información de contacto
+             y enlaces a redes sociales.
+             
+             LAYOUT:
+             Dos columnas con Flexbox:
+             - Izquierda: información + redes sociales
+             - Derecha: formulario de contacto
+             
+             FORMULARIO:
+             Campos: Nombre, Correo, Mensaje, Botón Enviar.
+             Estilos modernos con focus states y placeholders.
+             
+             NOTA: El formulario es visual (no funcional).
+             Para hacerlo funcional se necesitaría un backend
+             o un servicio como Formspree, EmailJS, etc.
+             
+             RESPONSIVE:
+             En móviles, las columnas se apilan verticalmente.
+        ═══════════════════════════════════════════════════════ -->
+        <section id="contacto" class="seccion contacto">
+
+            <!-- Título de la sección -->
+            <div class="seccion-titulo">
+                <h2>Contáctanos</h2>
+                <p>
+                    ¿Tienes un Diseño o Soporte técnico en mente? Estamos listos para ayudarte.
+                </p>
+            </div>
+
+            <div class="contacto-contenido">
+
+                <!-- ── Columna de Información ── -->
+                <div class="contacto-info">
+                    <h3>Información de Contacto</h3>
+
+                    <!-- Item: Teléfono -->
+                    <div class="info-item">
+                        <div class="info-icono">
+                            <!-- SVG: Ícono de teléfono -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                            </svg>
+                        </div>
+                        <span>+505 7674-6205</span>
+                    </div>
+
+                    <!-- Item: Correo Electrónico -->
+                    <div class="info-item">
+                        <div class="info-icono">
+                            <!-- SVG: Ícono de correo -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>
+                        </div>
+                        <span>contacto@devlopmentstudio.com</span>
+                    </div>
+
+                    <!-- Item: Dirección -->
+                    <div class="info-item">
+                        <div class="info-icono">
+                            <!-- SVG: Ícono de ubicación -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                            </svg>
+                        </div>
+                        <span>Nicaragua,Bilwi Puerto Cabezas</span>
+                    </div>
+
+                    <!-- 
+                        REDES SOCIALES:
+                        ────────────────
+                        Enlaces a redes sociales con iconos SVG.
+                        Cada ícono tiene un color de hover específico
+                        según la marca de la red social.
+                    -->
+                    <div class="redes-sociales">
+                        <h4>Síguenos</h4>
+                        <div class="redes-links">
+
+                            <!-- Facebook -->
+                            <a href="#" class="red-social red-social--facebook" aria-label="Facebook">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+
+                            <!-- Instagram -->
+                            <a href="#" class="red-social red-social--instagram" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24"
+                                    xmlns="https://img.icons8.com/?size=100&id=D3Ox25WOtefM&format=png&color=000000">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                                </svg>
+                            </a>
+
+                            <!-- X (Twitter) -->
+                            <a href="#" class="red-social red-social--twitter" aria-label="X (anteriormente Twitter)">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+
+                            <!-- LinkedIn -->
+                            <a href="#" class="red-social red-social--linkedin" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+
+                        </div><!-- Fin redes-links -->
+                    </div><!-- Fin redes-sociales -->
+                </div><!-- Fin contacto-info -->
+
+
+                <!-- ══════════════════════════════════════════════
+                     FORMULARIO DE CONTACTO
+                     ══════════════════════════════════════════════
+                     
+                     NOTA IMPORTANTE:
+                     Este formulario es puramente visual y no envía
+                     datos a ningún servidor. Para hacerlo funcional,
+                     necesitarías:
+                     
+                     Opción 1: Backend propio (Node.js, PHP, Python)
+                     Opción 2: Servicio externo (Formspree, EmailJS)
+                     Opción 3: API serverless (AWS Lambda, Vercel)
+                     
+                     CAMPOS:
+                     - Nombre completo (input text)
+                     - Correo electrónico (input email)
+                     - Mensaje (textarea)
+                     - Botón de envío (button submit)
+                     
+                     ACCESIBILIDAD:
+                     - Cada input tiene un <label> asociado.
+                     - Los placeholder dan pistas sobre el formato.
+                     - required marca los campos obligatorios.
+                ══════════════════════════════════════════════ -->
+
+
+            </div><!-- Fin contacto-contenido -->
+        </section>
+
+    </main>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FOOTER - PIE DE PÁGINA
+         ═══════════════════════════════════════════════════════════════
+         
+         PROPÓSITO:
+         Información legal, créditos y enlaces adicionales.
+         
+         DISEÑO:
+         - Fondo negro con borde superior sutil.
+         - Contenido distribuido con Flexbox.
+         - Se adapta a una columna en móviles.
+         
+         NOTA:
+         La etiqueta <footer> es semántica y ayuda a los
+         lectores de pantalla a identificar el pie de página.
+    ═══════════════════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-contenido">
+            <p>&copy; 2026 <a href="#hero">Development Studio<span style="color: var(--color-amarillo);">PRO</span></a>.
+                Todos los
+                derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         BOTÓN VOLVER ARRIBA
+         ═══════════════════════════════════════════════════════════════
+         
+         PROPÓSITO:
+         Botón fijo en la esquina inferior derecha que permite
+         al usuario regresar al inicio de la página rápidamente.
+         
+         IMPLEMENTACIÓN:
+         Es un simple enlace <a> con href="#hero" que, gracias
+         al scroll-behavior: smooth del CSS, se desplaza
+         suavemente hasta la sección Hero.
+         
+         NOTA:
+         Al ser CSS puro (sin JavaScript), el botón siempre
+         está visible. Con JavaScript, se podría ocultar cuando
+         el usuario está en la parte superior de la página.
+    ═══════════════════════════════════════════════════════════════ -->
+    <a href="#hero" class="volver-arriba" aria-label="Volver al inicio de la página">
+        <!-- SVG: Flecha hacia arriba -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
+        </svg>
+    </a>
+
+</body>
+
+<!-- 
+    ═══════════════════════════════════════════════════════════════
+    FIN DEL DOCUMENTO HTML
+    ═══════════════════════════════════════════════════════════════
+    
+    RESUMEN DE TECNOLOGÍAS UTILIZADAS:
+    ────────────────────────────────────
+    ✅ HTML5 Semántico (header, nav, main, section, article, footer)
+    ✅ CSS3 Puro (sin frameworks como Bootstrap o Tailwind)
+    ✅ Google Fonts (Poppins + Montserrat)
+    ✅ SVG inline para iconos (sin dependencias externas)
+    ✅ Imágenes optimizadas de Unsplash
+    ✅ Scroll suave nativo (CSS: scroll-behavior: smooth)
+    ✅ Menú hamburguesa CSS puro (Checkbox Hack)
+    ✅ Diseño completamente responsivo
+    ✅ Accesibilidad (ARIA labels, alt texts, semántica)
+    ✅ SEO básico (meta tags, title, heading hierarchy)
+    
+    ARCHIVOS DEL PROYECTO:
+    ───────────────────────
+    📄 index.html     → Estructura y contenido
+    📁 css/style.css  → Estilos y animaciones
+    📁 assets/images/ → (Carpeta para imágenes locales)
+    
+    ═══════════════════════════════════════════════════════════════
+-->
+
+</html>

@@ -1,0 +1,1925 @@
+/* ================================================================
+   LANDING PAGE PROFESIONAL - HOJA DE ESTILOS PRINCIPAL
+   Empresa de Soporte Técnico y Desarrollo Web
+   ================================================================
+   
+   DESCRIPCIÓN:
+   Esta hoja de estilos contiene todos los estilos necesarios para
+   la Landing Page profesional. Está organizada de forma modular
+   y documentada en español para facilitar su comprensión.
+   
+   ÍNDICE DE CONTENIDOS:
+   ─────────────────────
+   1.  Variables CSS (Custom Properties / Propiedades Personalizadas)
+   2.  Reset y Estilos Base
+   3.  Tipografía y Estilos Globales
+   4.  Contenedores y Utilidades
+   5.  Navegación Principal (Header + Nav)
+   6.  Menú Hamburguesa (Mobile)
+   7.  Sección 1 - Hero
+   8.  Botón de Scroll hacia Abajo
+   9.  Sección 2 - Sobre Nosotros
+   10. Sección 3 - Servicios (Tarjetas)
+   11. Sección 4 - Portafolio (Galería)
+   12. Sección 5 - Contacto (Formulario)
+   13. Footer
+   14. Botón Volver Arriba
+   15. Botones Generales y CTA
+   16. Animaciones CSS (@keyframes)
+   17. Media Queries - Tablets (max-width: 992px)
+   18. Media Queries - Móviles (max-width: 768px)
+   19. Media Queries - Móviles Pequeños (max-width: 480px)
+   
+   PALETA DE COLORES:
+   ──────────────────
+   Amarillo: #F4DC63 → Acentos, botones CTA, destacados
+   Azul:     #0E4FB5 → Color principal, encabezados, fondos
+   Rojo:     #FF3131 → Énfasis, hover, alertas
+   Gris:     #B8B8B8 → Textos secundarios, bordes, sombras
+   Blanco:   #FFFFFF → Fondos claros, texto sobre oscuro
+   Negro:    #000000 → Fondos oscuros, texto principal
+   
+   TIPOGRAFÍA:
+   ───────────
+   Familia principal: 'Poppins' (Google Fonts)
+   Familia secundaria: 'Montserrat' (Google Fonts)
+   
+   ================================================================ */
+
+
+/* ================================================================
+   1. VARIABLES CSS (Custom Properties)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Las variables CSS (también llamadas Custom Properties) nos
+   permiten definir valores reutilizables en toda la hoja de
+   estilos. Se declaran dentro de :root (que representa el
+   elemento <html>) y se acceden con la función var().
+   
+   VENTAJAS:
+   - Centralizar los colores y valores del diseño.
+   - Facilitar cambios globales modificando un solo lugar.
+   - Mantener consistencia en todo el proyecto.
+   
+   ================================================================ */
+
+:root {
+    /* ── Colores de Marca ── */
+    --color-amarillo: #F4DC63;       /* Acentos y llamadas a la acción */
+    --color-azul: #0E4FB5;           /* Color principal de la marca */
+    --color-rojo: #FF3131;           /* Énfasis y estados hover */
+    --color-gris: #B8B8B8;          /* Textos secundarios y bordes */
+    --color-blanco: #FFFFFF;         /* Fondos claros y texto sobre oscuro */
+    --color-negro: #000000;          /* Fondos oscuros y texto principal */
+
+    /* ── Colores Derivados (con transparencia) ── */
+    --color-azul-oscuro: #0a3a85;    /* Versión más oscura del azul */
+    --color-azul-claro: #1a6de0;     /* Versión más clara del azul */
+    --color-negro-suave: #1a1a2e;    /* Negro azulado para fondos */
+    --color-gris-claro: #f5f5f5;     /* Gris muy claro para fondos */
+    --color-gris-medio: #e0e0e0;     /* Gris medio para bordes */
+    --color-overlay: rgba(0, 0, 0, 0.7); /* Overlay para imágenes */
+
+    /* ── Tipografía ── */
+    --fuente-principal: 'Poppins', sans-serif;
+    --fuente-secundaria: 'Montserrat', sans-serif;
+
+    /* ── Espaciado ── */
+    --espaciado-xs: 0.5rem;   /* 8px */
+    --espaciado-sm: 1rem;     /* 16px */
+    --espaciado-md: 2rem;     /* 32px */
+    --espaciado-lg: 3rem;     /* 48px */
+    --espaciado-xl: 5rem;     /* 80px */
+
+    /* ── Bordes Redondeados ── */
+    --radio-sm: 8px;
+    --radio-md: 12px;
+    --radio-lg: 20px;
+    --radio-completo: 50px;
+
+    /* ── Sombras ── */
+    /* Sombras suaves para dar profundidad a los elementos */
+    --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --sombra-media: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --sombra-fuerte: 0 15px 40px rgba(0, 0, 0, 0.25);
+    --sombra-azul: 0 10px 30px rgba(14, 79, 181, 0.3);
+    --sombra-amarilla: 0 10px 30px rgba(244, 220, 99, 0.3);
+
+    /* ── Transiciones ── */
+    /* Duración estándar para todas las transiciones */
+    --transicion-rapida: 0.2s ease;
+    --transicion-normal: 0.3s ease;
+    --transicion-lenta: 0.5s ease;
+
+    /* ── Ancho Máximo del Contenedor ── */
+    --ancho-max: 1200px;
+}
+
+
+/* ================================================================
+   2. RESET Y ESTILOS BASE
+   ================================================================
+   
+   EXPLICACIÓN:
+   El "reset" elimina los estilos predeterminados que cada
+   navegador aplica de forma diferente. Esto nos da un punto
+   de partida consistente para nuestro diseño.
+   
+   - box-sizing: border-box → Hace que padding y border se
+     incluyan dentro del ancho/alto del elemento.
+   - margin: 0 / padding: 0 → Elimina espacios predeterminados.
+   - scroll-behavior: smooth → Habilita el scroll suave nativo
+     del navegador cuando se hace clic en enlaces internos (#).
+   
+   ================================================================ */
+
+/* Reset universal: aplica a TODOS los elementos */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+   scroll-behavior: smooth
+   ────────────────────────
+   Esta propiedad CSS habilita el desplazamiento suave (smooth scroll)
+   de forma nativa. Cuando el usuario hace clic en un enlace interno
+   (por ejemplo, <a href="#servicios">), el navegador se desplazará
+   suavemente hasta esa sección en lugar de saltar bruscamente.
+*/
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base para cálculos con rem */
+}
+
+body {
+    font-family: var(--fuente-principal);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-negro);
+    background-color: var(--color-negro-suave);
+    overflow-x: hidden; /* Evita scroll horizontal no deseado */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ================================================================
+   3. TIPOGRAFÍA Y ESTILOS GLOBALES
+   ================================================================
+   
+   EXPLICACIÓN:
+   Definimos los estilos base para todos los elementos de texto.
+   Usamos rem como unidad para que los tamaños sean relativos
+   al font-size del elemento raíz (html), facilitando la
+   responsividad.
+   
+   ================================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fuente-secundaria);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--espaciado-sm);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    /* 
+       clamp(mínimo, preferido, máximo):
+       Función CSS que permite un tamaño de fuente fluido.
+       - Mínimo: 2.2rem (en pantallas muy pequeñas)
+       - Preferido: 5vw (se adapta al ancho de la ventana)
+       - Máximo: 3.8rem (en pantallas grandes)
+    */
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+p {
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    color: var(--color-gris);
+    margin-bottom: var(--espaciado-sm);
+    max-width: 65ch; /* Limita el ancho para mejorar legibilidad */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transicion-normal);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* ================================================================
+   4. CONTENEDORES Y UTILIDADES
+   ================================================================
+   
+   EXPLICACIÓN:
+   Clases reutilizables para centrar contenido y aplicar
+   estilos comunes a lo largo de la página.
+   
+   .container → Centra el contenido con un ancho máximo.
+   .seccion → Estilo base para cada sección de pantalla completa.
+   
+   ================================================================ */
+
+.container {
+    width: 90%;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    padding: 0 var(--espaciado-sm);
+}
+
+/* 
+   Estilo base para secciones de pantalla completa
+   ────────────────────────────────────────────────
+   Cada sección tiene una altura mínima de 100vh (100% de la
+   altura de la ventana del navegador), lo que crea el efecto
+   de "sección de pantalla completa".
+*/
+.seccion {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--espaciado-xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Título de sección con línea decorativa inferior */
+.seccion-titulo {
+    text-align: center;
+    margin-bottom: var(--espaciado-lg);
+    color: var(--color-blanco);
+}
+
+.seccion-titulo h2 {
+    display: inline-block;
+    position: relative;
+    padding-bottom: var(--espaciado-sm);
+}
+
+/* 
+   Línea decorativa debajo de los títulos de sección.
+   Usa un pseudo-elemento ::after para crear una línea
+   con gradiente que combina los colores de la marca.
+*/
+.seccion-titulo h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-amarillo), var(--color-rojo));
+    border-radius: 2px;
+}
+
+.seccion-titulo p {
+    margin: var(--espaciado-sm) auto 0;
+    text-align: center;
+    max-width: 600px;
+}
+
+/* Variante: título oscuro para secciones con fondo claro */
+.seccion-titulo--oscuro {
+    color: var(--color-negro);
+}
+
+.seccion-titulo--oscuro p {
+    color: #555;
+}
+
+
+/* ================================================================
+   5. NAVEGACIÓN PRINCIPAL (Header + Nav)
+   ================================================================
+   
+   EXPLICACIÓN:
+   La barra de navegación es fija (sticky) en la parte superior
+   de la pantalla. Usa 'position: fixed' para que permanezca
+   visible al hacer scroll.
+   
+   EFECTO GLASSMORPHISM:
+   Se logra combinando un fondo semi-transparente con
+   backdrop-filter: blur(), lo que desenfoca el contenido
+   que está detrás de la barra, creando un efecto de cristal
+   esmerilado muy moderno.
+   
+   ================================================================ */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Asegura que el nav esté por encima de todo */
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Soporte para Safari */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background var(--transicion-normal);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 
+   LOGO
+   ─────
+   El logo se compone de texto estilizado.
+   El <span> interno tiene un color diferente (amarillo)
+   para crear un contraste visual atractivo.
+*/
+.logo {
+    font-family: var(--fuente-secundaria);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-blanco);
+    letter-spacing: 2px;
+    z-index: 1001;
+}
+
+.logo span {
+    color: var(--color-amarillo);
+}
+
+/* Punto decorativo después del nombre */
+.logo-punto {
+    color: var(--color-rojo);
+    font-size: 2rem;
+}
+
+/* ── Enlaces de Navegación ── */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links li a {
+    font-family: var(--fuente-principal);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-blanco);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 0.5rem 0;
+    transition: color var(--transicion-normal);
+}
+
+/* 
+   EFECTO HOVER EN ENLACES:
+   ─────────────────────────
+   Se usa un pseudo-elemento ::after para crear una línea
+   animada debajo del texto. Inicialmente tiene width: 0
+   y en :hover se expande a width: 100%, creando un efecto
+   de subrayado animado.
+*/
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-amarillo), var(--color-rojo));
+    transition: width var(--transicion-normal);
+    border-radius: 1px;
+}
+
+.nav-links li a:hover {
+    color: var(--color-amarillo);
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+
+/* ================================================================
+   6. MENÚ HAMBURGUESA (MOBILE)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Para dispositivos móviles, el menú de navegación se oculta
+   y se reemplaza por un ícono de "hamburguesa" (tres líneas).
+   
+   TÉCNICA CSS PURA (Sin JavaScript):
+   ──────────────────────────────────
+   Usamos el "Checkbox Hack":
+   1. Un <input type="checkbox"> oculto.
+   2. Un <label> estilizado como ícono hamburguesa.
+   3. El selector :checked + ~ controla la visibilidad del menú.
+   
+   Cuando el checkbox está marcado (:checked), los spans del
+   botón se transforman en una "X" y el menú se hace visible.
+   
+   ================================================================ */
+
+/* El checkbox real está oculto visualmente */
+.menu-toggle {
+    display: none;
+}
+
+/* Botón hamburguesa: visible solo en móviles (ver Media Queries) */
+.menu-btn {
+    display: none; /* Oculto en desktop */
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 5px;
+}
+
+/* Cada línea del ícono hamburguesa */
+.menu-btn span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: var(--color-blanco);
+    border-radius: 3px;
+    transition: all var(--transicion-normal);
+    transform-origin: center;
+}
+
+/* 
+   ANIMACIÓN DE LA "X":
+   Cuando el checkbox está checked, las líneas se transforman
+   en una X usando rotate y translate.
+   - La primera línea rota 45° y se desplaza hacia abajo.
+   - La línea del medio desaparece (opacity: 0).
+   - La tercera línea rota -45° y se desplaza hacia arriba.
+*/
+.menu-toggle:checked ~ .menu-btn span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+    background: var(--color-amarillo);
+}
+
+.menu-toggle:checked ~ .menu-btn span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.menu-toggle:checked ~ .menu-btn span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+    background: var(--color-amarillo);
+}
+
+
+/* ================================================================
+   7. SECCIÓN 1 - HERO
+   ================================================================
+   
+   EXPLICACIÓN:
+   La sección Hero es la primera impresión de la página.
+   Contiene el mensaje principal, un llamado a la acción (CTA)
+   y una imagen representativa.
+   
+   DISEÑO:
+   - Fondo con gradiente oscuro (negro → azul oscuro).
+   - Layout de dos columnas usando Flexbox.
+   - Animaciones de entrada al cargar la página.
+   - Padding-top extra para compensar la barra de navegación fija.
+   
+   ================================================================ */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--color-negro) 0%,
+        var(--color-negro-suave) 50%,
+        var(--color-azul-oscuro) 100%
+    );
+    padding-top: 80px; /* Compensa la altura del nav fijo */
+    position: relative;
+}
+
+/* Efecto decorativo de fondo: partículas/puntos usando gradiente radial */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(14, 79, 181, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(244, 220, 99, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 60% 80%, rgba(255, 49, 49, 0.06) 0%, transparent 40%);
+    pointer-events: none; /* No interfiere con clics */
+}
+
+.hero-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-lg);
+    width: 90%;
+    max-width: var(--ancho-max);
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Columna de Texto del Hero ── */
+.hero-texto {
+    flex: 1;
+    max-width: 580px;
+    /* Animación de entrada: se desliza desde la izquierda */
+    animation: deslizarDesdeIzquierda 1s ease-out;
+}
+
+.hero-texto h1 {
+    color: var(--color-blanco);
+    margin-bottom: var(--espaciado-md);
+}
+
+/* 
+   TEXTO CON GRADIENTE:
+   El <span> dentro del h1 tiene un gradiente de color aplicado
+   al texto usando background-clip. Esto crea un efecto de texto
+   multicolor muy moderno.
+*/
+.hero-texto h1 span {
+    background: linear-gradient(135deg, var(--color-amarillo), var(--color-rojo));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-texto p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: var(--espaciado-md);
+    line-height: 1.8;
+}
+
+/* ── Imagen del Hero ── */
+.hero-imagen {
+    flex: 1;
+    max-width: 550px;
+    position: relative;
+    /* Animación de entrada: se desliza desde la derecha */
+    animation: deslizarDesdeDerecha 1s ease-out;
+}
+
+.hero-imagen img {
+    width: 100%;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-fuerte);
+    /* Borde sutil con gradiente usando outline no es posible, 
+       así que usamos un pseudo-elemento para el borde decorativo */
+}
+
+/* Marco decorativo detrás de la imagen del Hero */
+.hero-imagen::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--color-amarillo);
+    border-radius: var(--radio-lg);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+
+/* ================================================================
+   8. BOTÓN DE SCROLL HACIA ABAJO (Flecha Animada)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Un indicador visual en la parte inferior de cada sección
+   que invita al usuario a hacer scroll. Usa una animación
+   de "rebote" (bounce) para llamar la atención.
+   
+   ================================================================ */
+
+.scroll-abajo {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-blanco);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity var(--transicion-normal);
+    /* Animación de rebote continuo */
+    animation: rebote 2s infinite;
+    z-index: 2;
+}
+
+.scroll-abajo:hover {
+    opacity: 1;
+    color: var(--color-amarillo);
+}
+
+/* 
+   FLECHA CHEVRON:
+   Creamos una flecha usando bordes CSS.
+   Solo se aplican bordes al lado derecho e inferior,
+   y se rota 45° para formar un "V" (chevron).
+*/
+.scroll-abajo .chevron {
+    width: 28px;
+    height: 28px;
+    border-right: 3px solid var(--color-amarillo);
+    border-bottom: 3px solid var(--color-amarillo);
+    transform: rotate(45deg);
+}
+
+/* Variante con fondo para secciones claras */
+.scroll-siguiente {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-amarillo), var(--color-rojo));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-blanco);
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: var(--sombra-amarilla);
+    animation: rebote 2s infinite;
+    transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+    z-index: 2;
+}
+
+.scroll-siguiente:hover {
+    transform: translateX(-50%) scale(1.15);
+    box-shadow: 0 15px 40px rgba(244, 220, 99, 0.5);
+}
+
+
+/* ================================================================
+   9. SECCIÓN 2 - SOBRE NOSOTROS
+   ================================================================
+   
+   EXPLICACIÓN:
+   Sección con fondo claro que presenta información sobre la
+   empresa. Usa un layout de dos columnas que se adapta a una
+   sola columna en dispositivos móviles.
+   
+   DISEÑO:
+   - Fondo blanco con textura sutil.
+   - Gradiente decorativo en la parte superior.
+   - Imagen con marco decorativo.
+   - Texto con estilo editorial.
+   
+   ================================================================ */
+
+.nosotros {
+    background: var(--color-blanco);
+    position: relative;
+}
+
+/* Decoración superior: línea gradiente */
+.nosotros::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        var(--color-amarillo), 
+        var(--color-azul), 
+        var(--color-rojo)
+    );
+}
+
+/* 
+   LAYOUT DOS COLUMNAS:
+   ─────────────────────
+   Usamos Flexbox para crear un layout de dos columnas.
+   En desktop, las columnas están lado a lado.
+   En móviles, se apilan verticalmente (flex-direction: column).
+*/
+.nosotros-contenido {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-xl);
+    width: 90%;
+    max-width: var(--ancho-max);
+}
+
+/* ── Columna de Texto ── */
+.nosotros-texto {
+    flex: 1;
+}
+
+.nosotros-texto h2 {
+    color: var(--color-negro);
+    margin-bottom: var(--espaciado-md);
+}
+
+/* Línea decorativa debajo del título */
+.nosotros-texto h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-azul), var(--color-amarillo));
+    border-radius: 2px;
+    margin-top: 12px;
+}
+
+.nosotros-texto p {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: var(--espaciado-sm);
+}
+
+/* Lista de características con iconos de check */
+.nosotros-lista {
+    margin-top: var(--espaciado-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nosotros-lista li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    color: #444;
+    font-weight: 500;
+}
+
+/* Ícono de check circular */
+.nosotros-lista li::before {
+    content: '✓';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: linear-gradient(135deg, var(--color-azul), var(--color-azul-claro));
+    color: var(--color-blanco);
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ── Columna de Imagen ── */
+.nosotros-imagen {
+    flex: 1;
+    position: relative;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-media);
+}
+
+/* Marco decorativo detrás de la imagen */
+.nosotros-imagen::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: -15px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--color-azul);
+    border-radius: var(--radio-lg);
+    z-index: -1;
+    opacity: 0.4;
+}
+
+
+/* ================================================================
+   10. SECCIÓN 3 - SERVICIOS (Tarjetas)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Muestra los 6 servicios principales en una cuadrícula (grid)
+   de tarjetas con efectos hover interactivos.
+   
+   DISEÑO:
+   - Fondo oscuro con gradiente para contraste.
+   - CSS Grid para el layout de tarjetas (3 columnas en desktop).
+   - Tarjetas con efecto "elevación" en hover.
+   - Iconos SVG coloreados con la paleta de marca.
+   
+   ================================================================ */
+
+.servicios {
+    background: linear-gradient(
+        160deg,
+        var(--color-negro) 0%,
+        var(--color-negro-suave) 40%,
+        #0d1b3e 100%
+    );
+}
+
+/* 
+   CSS GRID PARA TARJETAS:
+   ────────────────────────
+   grid-template-columns: repeat(3, 1fr)
+   Crea 3 columnas de igual ancho (1fr = 1 fracción del espacio).
+   En tablets se cambia a 2 columnas, en móviles a 1.
+*/
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaciado-md);
+    width: 90%;
+    max-width: var(--ancho-max);
+}
+
+/* 
+   TARJETA DE SERVICIO:
+   ─────────────────────
+   Cada tarjeta tiene un fondo semi-transparente con borde
+   sutil, creando un efecto de "glassmorphism" sobre el fondo
+   oscuro de la sección.
+   
+   EFECTO HOVER:
+   - translateY(-10px): La tarjeta "sube" 10 píxeles.
+   - Sombra más intensa con color azul.
+   - El borde superior se ilumina con el color amarillo.
+*/
+.servicio-tarjeta {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radio-md);
+    padding: var(--espaciado-md);
+    text-align: center;
+    transition: all var(--transicion-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Línea de color en la parte superior de la tarjeta */
+.servicio-tarjeta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-azul), var(--color-amarillo));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transicion-normal);
+}
+
+.servicio-tarjeta:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(244, 220, 99, 0.3);
+    box-shadow: var(--sombra-azul);
+}
+
+.servicio-tarjeta:hover::before {
+    transform: scaleX(1);
+}
+
+/* ── Ícono del Servicio ── */
+.servicio-icono {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto var(--espaciado-sm);
+    background: linear-gradient(135deg, var(--color-azul), var(--color-azul-claro));
+    border-radius: var(--radio-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion-normal);
+}
+
+.servicio-icono svg {
+    width: 36px;
+    height: 36px;
+    fill: var(--color-blanco);
+    transition: transform var(--transicion-normal);
+}
+
+.servicio-tarjeta:hover .servicio-icono {
+    background: linear-gradient(135deg, var(--color-amarillo), var(--color-rojo));
+    transform: scale(1.1) rotate(5deg);
+}
+
+.servicio-tarjeta:hover .servicio-icono svg {
+    transform: scale(1.1);
+}
+
+/* ── Texto de la Tarjeta ── */
+.servicio-tarjeta h3 {
+    color: var(--color-blanco);
+    margin: var(--espaciado-sm) 0;
+    font-size: 1.2rem;
+}
+
+.servicio-tarjeta p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0 auto;
+}
+
+
+/* ================================================================
+   11. SECCIÓN 4 - PORTAFOLIO (Galería)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Galería de proyectos con efecto de overlay y zoom al pasar
+   el mouse. Usa CSS Grid para un layout adaptable.
+   
+   EFECTOS HOVER:
+   - La imagen se escala (zoom) con transform: scale(1.1).
+   - Un overlay oscuro aparece con el título del proyecto.
+   - La transición es suave gracias a transition.
+   
+   ================================================================ */
+
+.portafolio {
+    background: linear-gradient(
+        180deg,
+        var(--color-gris-claro) 0%,
+        #e8e8e8 100%
+    );
+}
+
+/* Grid de la galería: 3 columnas en desktop */
+.portafolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaciado-md);
+    width: 90%;
+    max-width: var(--ancho-max);
+}
+
+/* 
+   ITEM DEL PORTAFOLIO:
+   ─────────────────────
+   overflow: hidden es crucial para que la imagen escalada
+   no se desborde fuera del contenedor redondeado.
+*/
+.portafolio-item {
+    position: relative;
+    border-radius: var(--radio-md);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--sombra-suave);
+    /* Aspect ratio para mantener proporciones consistentes */
+    aspect-ratio: 4 / 3;
+}
+
+.portafolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* La imagen cubre todo el contenedor sin distorsión */
+    transition: transform var(--transicion-lenta);
+}
+
+/* 
+   OVERLAY:
+   ─────────
+   Una capa semi-transparente que aparece sobre la imagen
+   al hacer hover. Contiene el título del proyecto.
+   
+   Inicialmente es invisible (opacity: 0) y se muestra
+   con una transición suave al hacer hover.
+*/
+.portafolio-overlay {
+    position: absolute;
+    inset: 0; /* Equivalente a top:0, right:0, bottom:0, left:0 */
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(14, 79, 181, 0.85) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--espaciado-md);
+    opacity: 0;
+    transition: opacity var(--transicion-normal);
+}
+
+.portafolio-overlay h3 {
+    color: var(--color-blanco);
+    font-size: 1.3rem;
+    transform: translateY(20px);
+    transition: transform var(--transicion-normal);
+}
+
+.portafolio-overlay p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    transform: translateY(20px);
+    transition: transform var(--transicion-normal) 0.05s;
+}
+
+/* ── HOVER: Zoom + Overlay ── */
+.portafolio-item:hover img {
+    transform: scale(1.1); /* Zoom del 10% */
+}
+
+.portafolio-item:hover .portafolio-overlay {
+    opacity: 1;
+}
+
+.portafolio-item:hover .portafolio-overlay h3,
+.portafolio-item:hover .portafolio-overlay p {
+    transform: translateY(0);
+}
+
+
+/* ================================================================
+   12. SECCIÓN 5 - CONTACTO (Formulario)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Sección de contacto con formulario estilizado, información
+   de contacto y enlaces a redes sociales.
+   
+   DISEÑO:
+   - Fondo oscuro con gradiente.
+   - Layout de dos columnas (info + formulario).
+   - Campos de formulario con estilos modernos.
+   - Botón de envío con efecto hover.
+   
+   ================================================================ */
+
+.contacto {
+    background: linear-gradient(
+        135deg,
+        var(--color-negro-suave) 0%,
+        var(--color-negro) 50%,
+        var(--color-azul-oscuro) 100%
+    );
+}
+
+.contacto-contenido {
+    display: flex;
+    gap: var(--espaciado-xl);
+    width: 90%;
+    max-width: var(--ancho-max);
+    align-items: flex-start;
+}
+
+/* ── Columna de Información ── */
+.contacto-info {
+    flex: 1;
+}
+
+.contacto-info h3 {
+    color: var(--color-blanco);
+    font-size: 1.4rem;
+    margin-bottom: var(--espaciado-md);
+}
+
+/* Cada item de información (teléfono, email, dirección) */
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: var(--espaciado-sm);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+}
+
+/* Ícono circular de cada item de info */
+.info-item .info-icono {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    background: rgba(14, 79, 181, 0.2);
+    border: 1px solid rgba(14, 79, 181, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion-normal);
+}
+
+.info-item .info-icono svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--color-amarillo);
+}
+
+.info-item:hover .info-icono {
+    background: var(--color-azul);
+    border-color: var(--color-azul);
+}
+
+/* ── Redes Sociales ── */
+.redes-sociales {
+    margin-top: var(--espaciado-lg);
+}
+
+.redes-sociales h4 {
+    color: var(--color-blanco);
+    font-size: 1.1rem;
+    margin-bottom: var(--espaciado-sm);
+}
+
+.redes-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Cada ícono de red social */
+.red-social {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion-normal);
+}
+
+.red-social svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--color-blanco);
+    transition: fill var(--transicion-normal);
+}
+
+/* Colores específicos para cada red social en hover */
+.red-social:hover {
+    transform: translateY(-5px);
+    border-color: transparent;
+}
+
+.red-social--facebook:hover {
+    background: #1877F2;
+}
+
+.red-social--instagram:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.red-social--twitter:hover {
+    background: #000;
+}
+
+.red-social--linkedin:hover {
+    background: #0A66C2;
+}
+
+/* ── Columna del Formulario ── */
+.contacto-formulario {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radio-lg);
+    padding: var(--espaciado-lg);
+    backdrop-filter: blur(10px);
+}
+
+/* 
+   GRUPO DE CAMPO:
+   Cada campo del formulario está envuelto en un .campo-grupo
+   que contiene el label y el input/textarea.
+*/
+.campo-grupo {
+    margin-bottom: var(--espaciado-md);
+}
+
+.campo-grupo label {
+    display: block;
+    color: var(--color-blanco);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+/* 
+   CAMPOS DE ENTRADA:
+   ───────────────────
+   Estilo moderno para inputs y textarea.
+   - Fondo semi-transparente.
+   - Borde sutil que cambia de color en :focus.
+   - Transición suave para el cambio de borde.
+*/
+.campo-grupo input,
+.campo-grupo textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radio-sm);
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    transition: border-color var(--transicion-normal), box-shadow var(--transicion-normal);
+    outline: none;
+}
+
+/* Estilo para el placeholder */
+.campo-grupo input::placeholder,
+.campo-grupo textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Estado FOCUS: cuando el usuario hace clic en el campo */
+.campo-grupo input:focus,
+.campo-grupo textarea:focus {
+    border-color: var(--color-amarillo);
+    box-shadow: 0 0 0 3px rgba(244, 220, 99, 0.15);
+}
+
+.campo-grupo textarea {
+    min-height: 140px;
+    resize: vertical; /* Solo permite redimensionar verticalmente */
+}
+
+
+/* ================================================================
+   13. FOOTER
+   ================================================================
+   
+   EXPLICACIÓN:
+   Pie de página con información legal y créditos.
+   Diseño simple y elegante con separador superior.
+   
+   ================================================================ */
+
+.footer {
+    background: var(--color-negro);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: var(--espaciado-md) 0;
+    text-align: center;
+}
+
+.footer-contenido {
+    width: 90%;
+    max-width: var(--ancho-max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espaciado-sm);
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.footer a {
+    color: var(--color-amarillo);
+    transition: color var(--transicion-normal);
+}
+
+.footer a:hover {
+    color: var(--color-rojo);
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--espaciado-md);
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    transition: color var(--transicion-normal);
+}
+
+.footer-links a:hover {
+    color: var(--color-amarillo);
+}
+
+
+/* ================================================================
+   14. BOTÓN VOLVER ARRIBA
+   ================================================================
+   
+   EXPLICACIÓN:
+   Botón fijo en la esquina inferior derecha que permite al
+   usuario volver al inicio de la página rápidamente.
+   
+   NOTA: Al ser una solución CSS pura (sin JavaScript), el botón
+   está siempre visible. Con JavaScript se podría ocultar/mostrar
+   según la posición del scroll.
+   
+   ================================================================ */
+
+.volver-arriba {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--color-azul), var(--color-azul-claro));
+    color: var(--color-blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    box-shadow: var(--sombra-media);
+    transition: all var(--transicion-normal);
+    z-index: 999;
+    opacity: 0.8;
+}
+
+.volver-arriba:hover {
+    opacity: 1;
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-azul);
+    background: linear-gradient(135deg, var(--color-amarillo), var(--color-rojo));
+}
+
+.volver-arriba svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--color-blanco);
+}
+
+
+/* ================================================================
+   15. BOTONES GENERALES Y CTA
+   ================================================================
+   
+   EXPLICACIÓN:
+   Estilos para los botones reutilizables en toda la página.
+   Incluye variantes primaria y secundaria.
+   
+   EFECTO HOVER:
+   - Cambio de gradiente de fondo.
+   - Ligera elevación con translateY.
+   - Sombra más intensa.
+   
+   ================================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 35px;
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radio-completo);
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all var(--transicion-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Botón Primario: gradiente amarillo → rojo */
+.btn-primario {
+    background: linear-gradient(135deg, var(--color-amarillo), #e8c845);
+    color: var(--color-negro);
+    box-shadow: var(--sombra-amarilla);
+}
+
+.btn-primario:hover {
+    background: linear-gradient(135deg, #e8c845, var(--color-amarillo));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(244, 220, 99, 0.45);
+    color: var(--color-negro);
+}
+
+/* Efecto "brillo" que se desliza de izquierda a derecha en hover */
+.btn-primario::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.btn-primario:hover::after {
+    left: 100%;
+}
+
+/* Botón Secundario: contorno (outline) */
+.btn-secundario {
+    background: transparent;
+    color: var(--color-blanco);
+    border: 2px solid var(--color-amarillo);
+}
+
+.btn-secundario:hover {
+    background: var(--color-amarillo);
+    color: var(--color-negro);
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-amarilla);
+}
+
+/* Botón de Enviar (Formulario) */
+.btn-enviar {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.05rem;
+    background: linear-gradient(135deg, var(--color-azul), var(--color-azul-claro));
+    color: var(--color-blanco);
+    box-shadow: var(--sombra-azul);
+}
+
+.btn-enviar:hover {
+    background: linear-gradient(135deg, var(--color-amarillo), var(--color-rojo));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(14, 79, 181, 0.4);
+    color: var(--color-blanco);
+}
+
+
+/* ================================================================
+   16. ANIMACIONES CSS (@keyframes)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Las animaciones se definen con @keyframes y se aplican
+   usando la propiedad 'animation'.
+   
+   LISTA DE ANIMACIONES:
+   ─────────────────────
+   1. deslizarDesdeIzquierda → Entrada del texto del Hero
+   2. deslizarDesdeDerecha   → Entrada de la imagen del Hero
+   3. aparecer               → Fade in general
+   4. rebote                 → Bounce para flechas de scroll
+   5. pulso                  → Efecto de pulso para elementos destacados
+   6. flotarSuave            → Movimiento sutil de flotación
+   
+   ================================================================ */
+
+/* 
+   DESLIZAR DESDE LA IZQUIERDA:
+   El elemento empieza 60px a la izquierda y transparente (opacity: 0),
+   luego se mueve a su posición original con opacidad completa.
+*/
+@keyframes deslizarDesdeIzquierda {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* DESLIZAR DESDE LA DERECHA: Igual pero desde la derecha */
+@keyframes deslizarDesdeDerecha {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* APARECER: Fade in simple con movimiento desde abajo */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 
+   REBOTE (Bounce):
+   ────────────────
+   Animación infinita para la flecha de scroll.
+   El elemento se mueve 10px hacia abajo y vuelve,
+   creando un efecto de "rebote" que invita a hacer scroll.
+*/
+@keyframes rebote {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-12px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-6px);
+    }
+}
+
+/* PULSO: El elemento crece y decrece sutilmente */
+@keyframes pulso {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* FLOTAR: Movimiento suave de flotación vertical */
+@keyframes flotarSuave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Clase auxiliar para aplicar animación de aparición */
+.animar-entrada {
+    animation: aparecer 0.8s ease-out both;
+}
+
+/* Retrasos escalonados para elementos que aparecen en secuencia */
+.retraso-1 { animation-delay: 0.1s; }
+.retraso-2 { animation-delay: 0.2s; }
+.retraso-3 { animation-delay: 0.3s; }
+.retraso-4 { animation-delay: 0.4s; }
+.retraso-5 { animation-delay: 0.5s; }
+.retraso-6 { animation-delay: 0.6s; }
+
+
+/* ================================================================
+   17. MEDIA QUERIES - TABLETS (max-width: 992px)
+   ================================================================
+   
+   EXPLICACIÓN:
+   Los Media Queries nos permiten aplicar estilos diferentes
+   según el tamaño de la pantalla del dispositivo.
+   
+   BREAKPOINT 992px:
+   Corresponde a tablets en orientación paisaje y laptops
+   pequeñas. Aquí reducimos las columnas y ajustamos espaciados.
+   
+   ================================================================ */
+
+@media (max-width: 992px) {
+
+    /* ── Servicios: de 3 a 2 columnas ── */
+    .servicios-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* ── Portafolio: de 3 a 2 columnas ── */
+    .portafolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* ── Contacto: columnas más ajustadas ── */
+    .contacto-contenido {
+        gap: var(--espaciado-lg);
+    }
+
+    /* ── Hero: reducir gap ── */
+    .hero-contenido {
+        gap: var(--espaciado-md);
+    }
+
+    .hero-imagen {
+        max-width: 450px;
+    }
+}
+
+
+/* ================================================================
+   18. MEDIA QUERIES - MÓVILES (max-width: 768px)
+   ================================================================
+   
+   EXPLICACIÓN:
+   BREAKPOINT 768px:
+   Corresponde a tablets en orientación vertical y móviles
+   grandes. Aquí cambiamos a layout de una sola columna.
+   
+   CAMBIOS PRINCIPALES:
+   - Activar el menú hamburguesa.
+   - Cambiar layouts de 2 columnas a 1 columna.
+   - Ajustar tamaños de fuente y espaciado.
+   - Redimensionar tarjetas y galería.
+   
+   ================================================================ */
+
+@media (max-width: 768px) {
+
+    /* ── MENÚ HAMBURGUESA: Activar ── */
+    .menu-btn {
+        display: flex; /* Mostrar el botón hamburguesa */
+    }
+
+    /* 
+       MENÚ MÓVIL:
+       ─────────────
+       En móviles, el menú se convierte en un panel de pantalla
+       completa que se desliza desde la derecha.
+       
+       Inicialmente está fuera de la pantalla (translateX(100%))
+       y cuando el checkbox está :checked, se mueve a la posición
+       visible (translateX(0)).
+    */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transform: translateX(100%);
+        transition: transform var(--transicion-lenta);
+    }
+
+    /* Cuando el checkbox está marcado → mostrar menú */
+    .menu-toggle:checked ~ .nav-links {
+        transform: translateX(0);
+    }
+
+    .nav-links li a {
+        font-size: 1.3rem;
+    }
+
+    /* ── Hero: una sola columna ── */
+    .hero-contenido {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 2rem;
+    }
+
+    .hero-texto {
+        max-width: 100%;
+    }
+
+    .hero-texto p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-imagen {
+        max-width: 90%;
+    }
+
+    .hero-imagen::before {
+        display: none; /* Ocultar marco decorativo en móvil */
+    }
+
+    /* ── Sobre Nosotros: una sola columna ── */
+    .nosotros-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nosotros-texto h2::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .nosotros-texto p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .nosotros-lista {
+        align-items: center;
+    }
+
+    .nosotros-imagen {
+        max-width: 90%;
+    }
+
+    .nosotros-imagen::before {
+        display: none;
+    }
+
+    /* ── Servicios: una sola columna ── */
+    .servicios-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    /* ── Portafolio: una sola columna ── */
+    .portafolio-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* ── Contacto: una sola columna ── */
+    .contacto-contenido {
+        flex-direction: column;
+    }
+
+    .contacto-formulario {
+        padding: var(--espaciado-md);
+    }
+
+    /* ── Footer ── */
+    .footer-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    /* ── Secciones: ajustar padding ── */
+    .seccion {
+        padding: var(--espaciado-lg) 0;
+    }
+
+    /* ── Botón volver arriba: más pequeño ── */
+    .volver-arriba {
+        width: 42px;
+        height: 42px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 1.2rem;
+    }
+
+    .volver-arriba svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+/* ================================================================
+   19. MEDIA QUERIES - MÓVILES PEQUEÑOS (max-width: 480px)
+   ================================================================
+   
+   EXPLICACIÓN:
+   BREAKPOINT 480px:
+   Para teléfonos móviles pequeños. Se hacen ajustes finos
+   adicionales de tamaño y espaciado.
+   
+   ================================================================ */
+
+@media (max-width: 480px) {
+
+    /* Reducir el tamaño base de fuente */
+    html {
+        font-size: 14px;
+    }
+
+    /* ── Navegación ── */
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    /* ── Botones: ancho completo en móvil pequeño ── */
+    .btn {
+        padding: 12px 28px;
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* ── Hero ── */
+    .hero {
+        padding-top: 70px;
+    }
+
+    .hero-texto h1 {
+        font-size: 1.8rem;
+    }
+
+    /* ── Tarjetas de servicio ── */
+    .servicio-tarjeta {
+        padding: var(--espaciado-sm);
+    }
+
+    .servicio-icono {
+        width: 55px;
+        height: 55px;
+    }
+
+    .servicio-icono svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* ── Scroll abajo ── */
+    .scroll-abajo {
+        bottom: 20px;
+    }
+
+    .scroll-abajo .chevron {
+        width: 22px;
+        height: 22px;
+    }
+
+    .scroll-siguiente {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+
+    /* ── Formulario ── */
+    .contacto-formulario {
+        padding: var(--espaciado-sm);
+    }
+
+    .campo-grupo input,
+    .campo-grupo textarea {
+        padding: 12px 14px;
+    }
+
+    /* ── Redes sociales ── */
+    .redes-links {
+        justify-content: center;
+    }
+
+    .red-social {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+
+/* ================================================================
+   FIN DE LA HOJA DE ESTILOS
+   ================================================================
+   
+   RESUMEN:
+   Esta hoja de estilos proporciona un diseño completo,
+   responsivo y moderno para la Landing Page. Los principales
+   aspectos implementados son:
+   
+   ✅ Variables CSS para fácil personalización
+   ✅ Reset consistente para todos los navegadores
+   ✅ Layout flexible con Flexbox y CSS Grid
+   ✅ Animaciones suaves con @keyframes
+   ✅ Efectos hover interactivos
+   ✅ Diseño completamente responsivo (Desktop → Tablet → Móvil)
+   ✅ Glassmorphism en la navegación
+   ✅ Gradientes con los colores de la marca
+   ✅ Menú hamburguesa CSS puro (sin JavaScript)
+   ✅ Scroll suave nativo
+   ✅ Accesibilidad básica (contrastes, focus states)
+   
+   ================================================================ */
